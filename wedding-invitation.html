@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>You're Invited</title>
+
+<!-- ============================================================= -->
+<!--  FONTS  (loaded from Google — nothing to change here)          -->
+<!-- ============================================================= -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=EB+Garamond:ital@0;1&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ivory:#F7F4ED;
+    --blush:#ECE3D8;
+    --ink:#2C3A2E;      /* deep evergreen — main text  */
+    --sage:#8A9A7B;     /* soft sage green             */
+    --gold:#B0894F;     /* muted gold accent           */
+    --muted:#6E7568;    /* secondary text              */
+    --line:#D8CFC0;     /* hairline dividers           */
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'EB Garamond',Georgia,serif;
+    font-size:19px;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block}
+
+  /* ---- shared type ---- */
+  .eyebrow{
+    font-family:'Jost',sans-serif;
+    font-weight:400;
+    text-transform:uppercase;
+    letter-spacing:.34em;
+    font-size:.72rem;
+    color:var(--gold);
+  }
+  .display{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:500;
+    line-height:1.02;
+    letter-spacing:.01em;
+  }
+  .section{padding:110px 24px}
+  .wrap{max-width:1040px;margin:0 auto}
+  .center{text-align:center}
+  h2.title{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:500;
+    font-size:clamp(2.2rem,5vw,3.4rem);
+    margin:.35em 0 .15em;
+  }
+
+  /* ---- botanical divider ---- */
+  .sprig{display:flex;align-items:center;justify-content:center;gap:16px;color:var(--sage);margin:14px 0 4px}
+  .sprig svg{width:64px;height:auto}
+  .sprig .dot{width:5px;height:5px;border-radius:50%;background:var(--gold)}
+
+  /* ============ NAV ============ */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;justify-content:center;gap:34px;
+    padding:16px;
+    font-family:'Jost',sans-serif;font-size:.74rem;font-weight:400;
+    text-transform:uppercase;letter-spacing:.22em;
+    background:rgba(247,244,237,0);
+    transition:background .4s ease,box-shadow .4s ease,padding .4s ease;
+  }
+  nav.solid{background:rgba(247,244,237,.94);box-shadow:0 1px 0 var(--line);padding:13px 16px}
+  nav a{color:var(--ink);text-decoration:none;opacity:.75;transition:opacity .25s}
+  nav a:hover{opacity:1}
+  @media(max-width:640px){nav{gap:18px;font-size:.6rem;letter-spacing:.16em}}
+
+  /* ============ HERO ============ */
+  .hero{
+    min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;
+    padding:120px 24px 60px;position:relative;
+    background:
+      radial-gradient(120% 90% at 50% 0%,#FBF9F3 0%,var(--ivory) 55%,var(--blush) 130%);
+  }
+  .hero .monogram{
+    font-family:'Cormorant Garamond',serif;font-weight:400;
+    font-size:1.05rem;letter-spacing:.3em;color:var(--gold);
+    border:1px solid var(--line);border-radius:50%;
+    width:74px;height:74px;display:flex;align-items:center;justify-content:center;
+    margin-bottom:30px;
+  }
+  .hero .togetherline{color:var(--muted);font-style:italic;font-size:1.05rem;margin-bottom:6px}
+  .hero .names{
+    font-size:clamp(3.4rem,11vw,7rem);color:var(--ink);margin:2px 0;
+  }
+  .hero .amp{display:block;color:var(--sage);font-style:italic;font-weight:300;
+    font-size:clamp(1.6rem,5vw,2.6rem);margin:2px 0}
+  .hero .subline{
+    font-family:'Jost',sans-serif;text-transform:uppercase;
+    letter-spacing:.28em;font-size:.82rem;color:var(--ink);margin-top:26px}
+  .hero .datecity{margin-top:10px;font-style:italic;color:var(--muted);font-size:1.15rem}
+  .wreath{position:absolute;color:var(--sage);opacity:.5;pointer-events:none}
+  .wreath.tl{top:88px;left:-10px;width:190px;transform:scaleX(-1)}
+  .wreath.br{bottom:40px;right:-10px;width:190px}
+  @media(max-width:640px){.wreath{width:120px!important}.wreath.tl{top:96px}}
+  .scrollcue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
+    font-family:'Jost',sans-serif;font-size:.62rem;letter-spacing:.3em;
+    text-transform:uppercase;color:var(--muted);display:flex;flex-direction:column;
+    align-items:center;gap:8px}
+  .scrollcue .bar{width:1px;height:34px;background:var(--line);animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.3;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+
+  /* ============ COUNTDOWN ============ */
+  .countdown{background:var(--ink);color:var(--ivory)}
+  .countdown .eyebrow{color:#C9B48A}
+  .cd-grid{display:flex;justify-content:center;gap:clamp(20px,6vw,64px);margin-top:34px;flex-wrap:wrap}
+  .cd-unit{min-width:70px}
+  .cd-num{font-family:'Cormorant Garamond',serif;font-size:clamp(2.6rem,7vw,4rem);line-height:1;color:#F3ECDD}
+  .cd-lab{font-family:'Jost',sans-serif;text-transform:uppercase;letter-spacing:.24em;
+    font-size:.66rem;color:#A9B29C;margin-top:10px}
+
+  /* ============ STORY ============ */
+  .story{background:var(--blush)}
+  .story p{max-width:640px;margin:22px auto 0;font-size:1.18rem;color:#4a5346;font-style:italic;line-height:1.9}
+
+  /* ============ DETAILS ============ */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:52px}
+  @media(max-width:720px){.cards{grid-template-columns:1fr}}
+  .card{
+    background:#FBF9F3;border:1px solid var(--line);border-radius:2px;
+    padding:46px 38px;text-align:center;position:relative;
+  }
+  .card .kind{font-family:'Jost',sans-serif;text-transform:uppercase;
+    letter-spacing:.28em;font-size:.72rem;color:var(--gold)}
+  .card h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:1.9rem;margin:12px 0 4px}
+  .card .when{font-style:italic;color:var(--muted);margin-bottom:16px}
+  .card .venue{font-size:1.2rem}
+  .card .addr{color:var(--muted);font-size:1rem;line-height:1.6;margin-top:2px}
+  .card hr{border:none;border-top:1px solid var(--line);width:46px;margin:20px auto}
+
+  /* ============ SCHEDULE ============ */
+  .schedule{background:var(--ink);color:var(--ivory)}
+  .schedule .eyebrow{color:#C9B48A}
+  .schedule h2.title{color:#F3ECDD}
+  .timeline{max-width:560px;margin:52px auto 0;position:relative}
+  .timeline::before{content:"";position:absolute;left:118px;top:6px;bottom:6px;width:1px;background:#4a5647}
+  @media(max-width:560px){.timeline::before{left:96px}}
+  .tl-item{display:flex;gap:26px;padding:16px 0;position:relative}
+  .tl-time{width:96px;text-align:right;flex:none;font-family:'Jost',sans-serif;
+    letter-spacing:.1em;font-size:.82rem;color:#C9B48A;padding-top:3px}
+  .tl-dot{width:11px;height:11px;border-radius:50%;background:var(--gold);
+    flex:none;margin-top:9px;box-shadow:0 0 0 4px var(--ink)}
+  .tl-body h4{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:1.45rem}
+  .tl-body p{color:#A9B29C;font-size:1rem;font-style:italic}
+
+  /* ============ GALLERY ============ */
+  .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+  @media(max-width:720px){.gallery-grid{grid-template-columns:repeat(2,1fr)}}
+  .gtile{aspect-ratio:3/4;overflow:hidden;background:var(--blush);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;color:var(--sage)}
+  .gtile img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+  .gtile:hover img{transform:scale(1.05)}
+  .gtile .ph{text-align:center;font-family:'Jost',sans-serif;font-size:.64rem;
+    letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .gtile .ph svg{width:40px;margin:0 auto 10px;color:var(--sage)}
+
+  /* ============ RSVP ============ */
+  .rsvp{background:var(--blush)}
+  .rsvp-card{max-width:560px;margin:44px auto 0;background:#FBF9F3;
+    border:1px solid var(--line);padding:44px 40px}
+  @media(max-width:560px){.rsvp-card{padding:32px 22px}}
+  .field{margin-bottom:22px}
+  .field label{display:block;font-family:'Jost',sans-serif;text-transform:uppercase;
+    letter-spacing:.18em;font-size:.66rem;color:var(--muted);margin-bottom:9px}
+  .field input,.field select,.field textarea{
+    width:100%;padding:12px 14px;border:1px solid var(--line);background:var(--ivory);
+    font-family:'EB Garamond',serif;font-size:1.05rem;color:var(--ink);border-radius:2px}
+  .field input:focus,.field select:focus,.field textarea:focus{
+    outline:none;border-color:var(--sage);box-shadow:0 0 0 3px rgba(138,154,123,.18)}
+  .field textarea{resize:vertical;min-height:88px}
+  .attend{display:flex;gap:12px}
+  .attend label{flex:1;cursor:pointer;margin:0;border:1px solid var(--line);
+    padding:13px;text-align:center;letter-spacing:.14em;border-radius:2px;transition:all .2s;color:var(--ink)}
+  .attend input{position:absolute;opacity:0;width:0;height:0}
+  .attend input:checked + span{color:#fff}
+  .attend label:has(input:checked){background:var(--sage);border-color:var(--sage)}
+  .attend label span{display:block;font-family:'Jost',sans-serif;font-size:.72rem;text-transform:uppercase}
+  .btn{
+    width:100%;padding:15px;border:none;cursor:pointer;
+    background:var(--ink);color:var(--ivory);
+    font-family:'Jost',sans-serif;text-transform:uppercase;letter-spacing:.24em;
+    font-size:.76rem;transition:background .25s;border-radius:2px}
+  .btn:hover{background:#3d503f}
+  .rsvp-note{text-align:center;font-size:.95rem;color:var(--muted);margin-top:16px;font-style:italic}
+  .rsvp-done{display:none;text-align:center;padding:20px 0}
+  .rsvp-done .display{font-size:2rem;color:var(--sage);margin-bottom:6px}
+
+  /* ============ LOCATION ============ */
+  .location{background:var(--ivory)}
+  .map-frame{margin-top:44px;border:1px solid var(--line);overflow:hidden;border-radius:2px;
+    box-shadow:0 20px 50px -30px rgba(44,58,46,.5)}
+  .map-frame iframe{width:100%;height:420px;border:0;display:block;filter:saturate(.85)}
+  .dir-row{text-align:center;margin-top:26px}
+  .addr-big{font-size:1.15rem;margin-bottom:20px}
+  .addr-big span{color:var(--muted);font-style:italic}
+  .dir-btn{display:inline-block;text-decoration:none;padding:14px 40px;
+    background:var(--gold);color:#fff;font-family:'Jost',sans-serif;text-transform:uppercase;
+    letter-spacing:.24em;font-size:.74rem;border-radius:2px;transition:background .25s}
+  .dir-btn:hover{background:#977439}
+
+  /* ============ FOOTER ============ */
+  footer{background:var(--ink);color:var(--ivory);text-align:center;padding:80px 24px}
+  footer .fnames{font-family:'Cormorant Garamond',serif;font-size:2.6rem;color:#F3ECDD}
+  footer .fdate{font-family:'Jost',sans-serif;letter-spacing:.24em;text-transform:uppercase;
+    font-size:.74rem;color:#A9B29C;margin-top:14px}
+  footer .hash{color:#C9B48A;font-style:italic;margin-top:26px}
+  footer .sprig{color:#6f7d63;margin-top:24px}
+
+  /* ---- reveal on scroll ---- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .scrollcue .bar{animation:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= NAVIGATION ================= -->
+<nav id="nav">
+  <a href="#story">Story</a>
+  <a href="#details">Details</a>
+  <a href="#schedule">Schedule</a>
+  <a href="#rsvp">RSVP</a>
+  <a href="#location">Location</a>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <!-- decorative botanical corners -->
+  <svg class="wreath tl" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.4">
+    <path d="M20 180 C60 150 90 110 100 60"/>
+    <path d="M100 60 C104 78 96 96 78 104 M100 60 C118 66 128 84 122 102"/>
+    <path d="M84 96 C72 92 60 96 52 108 M84 96 C86 82 80 70 66 64"/>
+    <path d="M66 128 C54 126 44 132 38 144 M66 128 C70 116 66 104 54 98"/>
+    <path d="M46 156 C34 156 26 164 22 176 M46 156 C52 146 50 134 40 126"/>
+  </svg>
+  <svg class="wreath br" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.4">
+    <path d="M20 180 C60 150 90 110 100 60"/>
+    <path d="M100 60 C104 78 96 96 78 104 M100 60 C118 66 128 84 122 102"/>
+    <path d="M84 96 C72 92 60 96 52 108 M84 96 C86 82 80 70 66 64"/>
+    <path d="M66 128 C54 126 44 132 38 144 M66 128 C70 116 66 104 54 98"/>
+    <path d="M46 156 C34 156 26 164 22 176 M46 156 C52 146 50 134 40 126"/>
+  </svg>
+
+  <div class="monogram" id="monogram">A &middot; M</div>
+  <p class="togetherline" id="together">Together with their families</p>
+  <h1 class="display names">
+    <span id="p1">Ananya</span>
+    <span class="amp">and</span>
+    <span id="p2">Michael</span>
+  </h1>
+  <p class="subline" id="invite-line">Request the pleasure of your company</p>
+  <p class="datecity" id="datecity">Saturday, the fourteenth of November &middot; Hyderabad</p>
+
+  <div class="scrollcue">
+    <span>Scroll</span><span class="bar"></span>
+  </div>
+</header>
+
+<!-- ================= COUNTDOWN ================= -->
+<section class="section countdown center">
+  <div class="wrap reveal">
+    <p class="eyebrow">Counting down to forever</p>
+    <div class="cd-grid" id="countdown">
+      <div class="cd-unit"><div class="cd-num" id="cd-d">--</div><div class="cd-lab">Days</div></div>
+      <div class="cd-unit"><div class="cd-num" id="cd-h">--</div><div class="cd-lab">Hours</div></div>
+      <div class="cd-unit"><div class="cd-num" id="cd-m">--</div><div class="cd-lab">Minutes</div></div>
+      <div class="cd-unit"><div class="cd-num" id="cd-s">--</div><div class="cd-lab">Seconds</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OUR STORY ================= -->
+<section class="section story center" id="story">
+  <div class="wrap reveal">
+    <p class="eyebrow">Our story</p>
+    <h2 class="title">How it began</h2>
+    <div class="sprig"><span class="dot"></span>
+      <svg viewBox="0 0 120 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 12h44M116 12H72"/><path d="M60 4c5 3 5 13 0 16c-5-3-5-13 0-16z"/></svg>
+      <span class="dot"></span></div>
+    <p id="story-text">
+      It started with a chance meeting and a conversation that never quite ended.
+      Years, cities, and countless cups of coffee later, we're ready to begin our
+      greatest adventure yet — and we'd be honoured to have you beside us as we do.
+    </p>
+  </div>
+</section>
+
+<!-- ================= EVENT DETAILS ================= -->
+<section class="section center" id="details">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">The celebration</p>
+      <h2 class="title">Where &amp; when</h2>
+    </div>
+    <div class="cards">
+      <div class="card reveal">
+        <div class="kind" id="ev1-kind">Ceremony</div>
+        <h3 id="ev1-time">4:00 in the afternoon</h3>
+        <p class="when" id="ev1-date">Saturday, 14 November 2026</p>
+        <hr>
+        <p class="venue" id="ev1-venue">Taj Falaknuma Palace</p>
+        <p class="addr" id="ev1-addr">Engine Bowli, Falaknuma, Hyderabad</p>
+      </div>
+      <div class="card reveal">
+        <div class="kind" id="ev2-kind">Reception</div>
+        <h3 id="ev2-time">7:00 in the evening</h3>
+        <p class="when" id="ev2-date">Saturday, 14 November 2026</p>
+        <hr>
+        <p class="venue" id="ev2-venue">The Grand Ballroom</p>
+        <p class="addr" id="ev2-addr">Taj Falaknuma Palace, Hyderabad</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SCHEDULE ================= -->
+<section class="section schedule center" id="schedule">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">The day</p>
+      <h2 class="title">Order of events</h2>
+    </div>
+    <div class="timeline" id="timeline"><!-- filled from settings --></div>
+  </div>
+</section>
+
+
+<!-- ================= RSVP ================= -->
+<section class="section rsvp center" id="rsvp">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Kindly reply</p>
+      <h2 class="title">Will you join us?</h2>
+      <p style="max-width:520px;margin:8px auto 0;color:var(--muted)" id="rsvp-by">
+        Please let us know by the first of October.
+      </p>
+    </div>
+
+    <div class="rsvp-card reveal">
+      <form id="rsvp-form">
+        <div class="field">
+          <label>Your name</label>
+          <input type="text" name="name" required placeholder="First & last name">
+        </div>
+        <div class="field">
+          <label>Will you attend?</label>
+          <div class="attend">
+            <label><input type="radio" name="attending" value="Joyfully accepts" checked><span>Joyfully accepts</span></label>
+            <label><input type="radio" name="attending" value="Regretfully declines"><span>Regretfully declines</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label>Number of guests</label>
+          <select name="guests">
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>A note for the couple <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
+          <textarea name="message" placeholder="Share your wishes…"></textarea>
+        </div>
+        <button class="btn" type="submit" id="rsvp-btn">Send RSVP</button>
+        <p class="rsvp-note" id="rsvp-note"></p>
+      </form>
+      <div class="rsvp-done" id="rsvp-done">
+        <p class="display">Thank you!</p>
+        <p style="color:var(--muted)">Your reply is on its way. We can't wait to celebrate with you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LOCATION ================= -->
+<section class="section location center" id="location">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Getting there</p>
+      <h2 class="title">Find your way</h2>
+    </div>
+    <div class="map-frame reveal">
+      <iframe id="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <div class="dir-row reveal">
+      <p class="addr-big"><span id="loc-name">Taj Falaknuma Palace</span><br>
+        <span id="loc-addr">Engine Bowli, Falaknuma, Hyderabad, Telangana 500053</span></p>
+      <a class="dir-btn" id="dir-btn" href="#" target="_blank" rel="noopener">Get directions</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <p class="fnames"><span id="f1">Ananya</span> &amp; <span id="f2">Michael</span></p>
+  <p class="fdate" id="fdate">14 · 11 · 2026 · Hyderabad</p>
+  <p class="hash" id="hashtag">#AnanyaAndMichael</p>
+  <div class="sprig"><span class="dot"></span>
+    <svg viewBox="0 0 120 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 12h44M116 12H72"/><path d="M60 4c5 3 5 13 0 16c-5-3-5-13 0-16z"/></svg>
+    <span class="dot"></span></div>
+</footer>
+
+
+<script>
+/* ================================================================= */
+/*                                                                   */
+/*   ✏️   EDIT EVERYTHING HERE — this is the only block you touch.    */
+/*        Change the text between the quotes, save, and share.        */
+/*                                                                   */
+/* ================================================================= */
+const CONFIG = {
+
+  /* ---- THE COUPLE ---- */
+  partner1: "Balachandra Raju",
+  partner2: "Jyothsna Rani",
+  togetherLine: "Two families come together to welcome two lives as one",
+  inviteLine:   "Request the honour of your presence",
+  hashtag:      "#RajuRani",
+  monogram:     "R & J",     // the two letters in the hero circle
+
+  /* ---- THE DATE ---- (this drives the live countdown) */
+  weddingDate: "2026-08-30T10:45:00",
+  dateCity:    "Sunday, the thirtieth of August · Anantapur",
+  footerDate:  "30 · 08 · 2026 · Anantapur",
+
+  /* ---- OUR STORY ---- */
+  storyHeading: "Two families, one blessing",
+  storyText:    "Two families come together in joy to welcome two lives into one. What began as a bond between households now blossoms into a lifetime of togetherness for Balachandra Raju and Jyothsna Rani. With the blessings of our elders and the love of everyone dear to us, we invite you to witness this beautiful beginning and shower the couple with your presence and good wishes.",
+
+  /* ---- EVENT 1 (Reception) ---- */
+  event1: {
+    kind:  "Reception",
+    time:  "6:00 in the evening",
+    date:  "Saturday, 29 August 2026",
+    venue: "KBN Convention Hall",
+    addr:  "Gooty Road, Anantapur"
+  },
+
+  /* ---- EVENT 2 (Wedding) ---- */
+  event2: {
+    kind:  "Wedding · Muhurtham",
+    time:  "10:45 AM – 11:07 AM",
+    date:  "Sunday, 30 August 2026",
+    venue: "KBN Convention Hall",
+    addr:  "Gooty Road, Anantapur"
+  },
+
+  /* ---- SCHEDULE ---- (add or remove lines freely) */
+  schedule: [
+    { time: "28 Aug · 10:00 AM", title: "Pellikoduku & Pellikuthuru", note: "Traditional ceremonies at home" },
+    { time: "29 Aug · 6:00 PM",  title: "Reception",                  note: "KBN Convention Hall" },
+    { time: "29 Aug · 7:00 PM",  title: "Engagement",                 note: "Ring ceremony" },
+    { time: "29 Aug · 8:00 PM",  title: "Sangeeth",                   note: "An evening of music and dance" },
+    { time: "30 Aug · 10:45 AM", title: "Muhurtham",                  note: "10:45 AM to 11:07 AM — the sacred moment" }
+  ],
+
+
+  /* ---- RSVP ---- WhatsApp replies, addressed to you.
+     ⚠️ Replace the number below with YOUR WhatsApp number
+        (country code + number, digits only — e.g. 91XXXXXXXXXX)     */
+  rsvp: {
+    formspree: "",
+    whatsapp:  "918500529539",           // ← PUT YOUR WHATSAPP NUMBER HERE
+    email:     "",
+    replyBy:   "Kindly confirm your presence by the fifteenth of August."
+  },
+
+  /* ---- LOCATION / MAP ---- */
+  location: {
+    name:  "KBN Convention Hall",
+    query: "KBN Convention Hall, Gooty Road, Anantapur, Andhra Pradesh",
+    addr:  "Gooty Road, Anantapur, Andhra Pradesh",
+    mapsLink: "https://maps.app.goo.gl/AEgbwVrE23iGygXh7"
+  }
+};
+/* ================================================================= */
+/*   ⛔  You don't need to edit anything below this line.            */
+/* ================================================================= */
+
+
+(function(){
+  const $ = id => document.getElementById(id);
+  const set = (id,val)=>{ const el=$(id); if(el) el.textContent = val; };
+
+  /* ---- couple + basics ---- */
+  set('p1',CONFIG.partner1); set('p2',CONFIG.partner2);
+  set('f1',CONFIG.partner1); set('f2',CONFIG.partner2);
+  set('together',CONFIG.togetherLine);
+  set('invite-line',CONFIG.inviteLine);
+  set('datecity',CONFIG.dateCity);
+  set('fdate',CONFIG.footerDate);
+  document.title = CONFIG.partner1 + " & " + CONFIG.partner2 + " — You're Invited";
+  const mono = CONFIG.monogram || ((CONFIG.partner1[0]||"") + " · " + (CONFIG.partner2[0]||""));
+  set('monogram', mono);
+  if(CONFIG.hashtag){ set('hashtag',CONFIG.hashtag); } else { $('hashtag').style.display='none'; }
+
+  /* ---- story ---- */
+  set('story-text',CONFIG.storyText);
+  document.querySelector('#story .title').textContent = CONFIG.storyHeading;
+
+  /* ---- events ---- */
+  const e1=CONFIG.event1,e2=CONFIG.event2;
+  set('ev1-kind',e1.kind); set('ev1-time',e1.time); set('ev1-date',e1.date); set('ev1-venue',e1.venue); set('ev1-addr',e1.addr);
+  set('ev2-kind',e2.kind); set('ev2-time',e2.time); set('ev2-date',e2.date); set('ev2-venue',e2.venue); set('ev2-addr',e2.addr);
+
+  /* ---- schedule ---- */
+  const tl=$('timeline');
+  tl.innerHTML = CONFIG.schedule.map(s=>`
+    <div class="tl-item reveal">
+      <div class="tl-time">${s.time}</div>
+      <div class="tl-dot"></div>
+      <div class="tl-body"><h4>${s.title}</h4>${s.note?`<p>${s.note}</p>`:''}</div>
+    </div>`).join('');
+
+
+  /* ---- countdown ---- */
+  const target = new Date(CONFIG.weddingDate).getTime();
+  function tick(){
+    const diff = target - Date.now();
+    if(isNaN(target)) return;
+    if(diff<=0){
+      $('countdown').innerHTML = '<p class="display" style="font-size:clamp(2rem,6vw,3.4rem);color:#F3ECDD">Today we said "I do." 🤍</p>';
+      clearInterval(timer); return;
+    }
+    const d=Math.floor(diff/864e5),
+          h=Math.floor(diff%864e5/36e5),
+          m=Math.floor(diff%36e5/6e4),
+          s=Math.floor(diff%6e4/1e3);
+    set('cd-d',d); set('cd-h',String(h).padStart(2,'0'));
+    set('cd-m',String(m).padStart(2,'0')); set('cd-s',String(s).padStart(2,'0'));
+  }
+  tick(); const timer=setInterval(tick,1000);
+
+  /* ---- map + directions ---- */
+  const q = CONFIG.location.query || CONFIG.location.name;
+  set('loc-name',CONFIG.location.name);
+  set('loc-addr',CONFIG.location.addr);
+  $('map').src = "https://maps.google.com/maps?q=" + encodeURIComponent(q) + "&z=15&output=embed";
+  $('dir-btn').href = CONFIG.location.mapsLink || ("https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(q));
+
+  /* ---- RSVP ---- */
+  const form=$('rsvp-form'), done=$('rsvp-done'), note=$('rsvp-note'), btn=$('rsvp-btn');
+  set('rsvp-by',CONFIG.rsvp.replyBy);
+  const R=CONFIG.rsvp;
+  if(R.formspree)      note.textContent = "Your reply goes straight to the couple.";
+  else if(R.whatsapp)  note.textContent = "Tap send — your reply opens in WhatsApp.";
+  else if(R.email)     note.textContent = "Tap send — your reply opens in your email app.";
+
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    const fd = new FormData(form);
+    const g = Object.fromEntries(fd.entries());
+
+    // A) Formspree — collect all replies in one inbox
+    if(R.formspree){
+      btn.textContent="Sending…"; btn.disabled=true;
+      try{
+        const res = await fetch(R.formspree,{method:"POST",body:fd,headers:{'Accept':'application/json'}});
+        if(res.ok){ form.style.display='none'; done.style.display='block'; }
+        else throw new Error();
+      }catch(err){
+        btn.textContent="Send RSVP"; btn.disabled=false;
+        note.textContent="Something went wrong — please try again, or message the couple directly.";
+      }
+      return;
+    }
+
+    // B/C) WhatsApp or email fallback
+    const msg =
+      `RSVP — ${CONFIG.partner1} & ${CONFIG.partner2}\n`+
+      `Name: ${g.name}\n`+
+      `Response: ${g.attending}\n`+
+      `Guests: ${g.guests}\n`+
+      (g.message?`Note: ${g.message}\n`:'');
+
+    if(R.whatsapp){
+      window.open("https://wa.me/"+R.whatsapp.replace(/\D/g,'')+"?text="+encodeURIComponent(msg),"_blank");
+    } else if(R.email){
+      window.location.href="mailto:"+R.email+"?subject="+encodeURIComponent("Wedding RSVP — "+g.name)+"&body="+encodeURIComponent(msg);
+    } else {
+      note.textContent="Please add a Formspree link, WhatsApp number, or email in the settings to receive replies.";
+      return;
+    }
+    form.style.display='none'; done.style.display='block';
+  });
+
+  /* ---- nav background on scroll ---- */
+  const nav=$('nav');
+  const onScroll=()=>{ nav.classList.toggle('solid', window.scrollY>60); };
+  onScroll(); window.addEventListener('scroll',onScroll,{passive:true});
+
+  /* ---- reveal on scroll ---- */
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+})();
+</script>
+</body>
+</html>
